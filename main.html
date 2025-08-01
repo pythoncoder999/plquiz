@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peter Lynch Investment Wisdom Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #3d6bb3 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="50,10 60,35 85,35 65,55 75,80 50,65 25,80 35,55 15,35 40,35" fill="rgba(255,255,255,0.05)"/></svg>') repeat;
+            background-size: 150px 150px;
+            animation: twinkle 8s infinite linear;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; transform: translateX(0) translateY(0); }
+            50% { opacity: 0.1; transform: translateX(25px) translateY(25px); }
+            100% { opacity: 0.3; transform: translateX(0) translateY(0); }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 45px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+            max-width: 750px;
+            width: 90%;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            position: relative;
+            z-index: 1;
+        }
+
+        .lynch-icon {
+            font-size: 4.5em;
+            margin-bottom: 15px;
+            display: block;
+            filter: drop-shadow(3px 3px 6px rgba(0,0,0,0.4));
+            animation: pulse 3s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #4fc3f7, #29b6f6, #03a9f4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-weight: bold;
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            margin-bottom: 35px;
+            opacity: 0.95;
+            font-style: italic;
+            color: #e8f4fd;
+            font-weight: 300;
+        }
+
+        .quiz-card {
+            background: rgba(255, 255, 255, 0.18);
+            border-radius: 25px;
+            padding: 35px;
+            margin: 30px 0;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transform: translateY(30px);
+            opacity: 0;
+            animation: slideIn 0.7s ease-out forwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quiz-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(79,195,247,0.1) 0%, transparent 70%);
+            animation: rotate 10s infinite linear;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes slideIn {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .quote-number {
+            background: linear-gradient(45deg, #4fc3f7, #29b6f6);
+            color: #1e3c72;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3em;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 12px rgba(79, 195, 247, 0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        .quote-text {
+            font-size: 1.5em;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+            font-style: italic;
+            position: relative;
+            z-index: 2;
+            color: #f8fdff;
+        }
+
+        .quote-text::before {
+            content: '"';
+            font-size: 4em;
+            position: absolute;
+            left: -25px;
+            top: -15px;
+            color: rgba(79, 195, 247, 0.2);
+            font-family: Georgia, serif;
+        }
+
+        .quote-text::after {
+            content: '"';
+            font-size: 4em;
+            position: absolute;
+            right: -25px;
+            bottom: -35px;
+            color: rgba(79, 195, 247, 0.2);
+            font-family: Georgia, serif;
+        }
+
+        .lynch-signature {
+            font-size: 1.1em;
+            color: #4fc3f7;
+            margin-bottom: 25px;
+            font-weight: bold;
+            position: relative;
+            z-index: 2;
+        }
+
+        .lesson {
+            background: rgba(79, 195, 247, 0.15);
+            border-left: 5px solid #4fc3f7;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 10px;
+            font-size: 1.1em;
+            text-align: left;
+            color: #f0f8ff;
+            position: relative;
+            z-index: 2;
+            line-height: 1.6;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 25px;
+            position: relative;
+            z-index: 2;
+        }
+
+        button {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            border: none;
+            color: white;
+            padding: 16px 32px;
+            border-radius: 35px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.4s ease;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        button:hover::before {
+            width: 350px;
+            height: 350px;
+        }
+
+        button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+        }
+
+        .next-btn {
+            background: linear-gradient(45deg, #2196F3, #1976D2);
+        }
+
+        .restart-btn {
+            background: linear-gradient(45deg, #ff9800, #f57c00);
+        }
+
+        .progress {
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 20px;
+            height: 14px;
+            margin: 30px 0;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .progress-bar {
+            background: linear-gradient(45deg, #4fc3f7, #29b6f6, #03a9f4);
+            height: 100%;
+            width: 0%;
+            transition: width 1s ease;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent 30%, rgba(255,255,255,0.4) 50%, transparent 70%);
+            animation: progressShine 2.5s infinite;
+        }
+
+        @keyframes progressShine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .progress-text {
+            margin-top: 18px;
+            font-size: 1.1em;
+            opacity: 0.95;
+            color: #4fc3f7;
+            font-weight: bold;
+        }
+
+        .completion-message {
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            padding: 35px;
+            border-radius: 25px;
+            margin: 30px 0;
+            animation: celebration 1.2s ease-out;
+            box-shadow: 0 15px 40px rgba(76, 175, 80, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .completion-message::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: celebrationRotate 3s infinite linear;
+        }
+
+        @keyframes celebrationRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes celebration {
+            0% { transform: scale(0.7) rotate(-10deg); opacity: 0; }
+            50% { transform: scale(1.1) rotate(5deg); }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .wisdom-badge {
+            display: inline-block;
+            background: linear-gradient(45deg, #4fc3f7, #29b6f6);
+            color: #1e3c72;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 0.95em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 4px 8px rgba(79, 195, 247, 0.3);
+        }
+
+        .magellan-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(45deg, #ff6b6b, #ffa500);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: bold;
+            z-index: 3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="lynch-icon">📈</div>
+        <h1>Peter Lynch Wisdom</h1>
+        <p class="subtitle">Investment Insights from the Magellan Fund Legend</p>
+        
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="progress-text" id="progressText">Quote 1 of 24</div>
+        
+        <div class="quiz-card" id="quizCard">
+            <div class="magellan-badge">Magellan Fund</div>
+            <div class="quote-number" id="quoteNumber">1</div>
+            <div class="wisdom-badge" id="categoryBadge">Know What You Own</div>
+            <div class="quote-text" id="quoteText">Know what you own, and know why you own it.</div>
+            <div class="lynch-signature">— Peter Lynch</div>
+            
+            <div class="lesson" id="lessonText">
+                Before investing in any stock, understand the company's business model, competitive position, and growth prospects. Never buy based on tips or trends alone.
+            </div>
+            
+            <div class="buttons">
+                <button onclick="markAsLearned()">🎯 Strategy Learned!</button>
+                <button class="next-btn" onclick="nextQuote()">Next Wisdom →</button>
+            </div>
+        </div>
+        
+        <div class="completion-message hidden" id="completionMessage">
+            <h2>🏆 Congratulations, Skilled Investor!</h2>
+            <p>You've mastered all 24 pieces of Peter Lynch's investment wisdom!</p>
+            <p>Apply these street-smart strategies to find your own ten-baggers.</p>
+            <div style="margin-top: 30px; position: relative; z-index: 4;">
+                <button class="restart-btn" onclick="restartQuiz()">Review All Strategies</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const lynchQuotes = [
+            {
+                quote: "Know what you own, and know why you own it.",
+                lesson: "Before investing in any stock, understand the company's business model, competitive position, and growth prospects. Never buy based on tips or trends alone.",
+                category: "Know What You Own"
+            },
+            {
+                quote: "Invest in what you know.",
+                lesson: "Your everyday experiences as a consumer give you investment insights that Wall Street professionals often miss. Use your personal knowledge as an advantage.",
+                category: "Circle of Competence"
+            },
+            {
+                quote: "In this business, if you're good, you're right six times out of ten. You're never going to be right nine times out of ten.",
+                lesson: "Accept that you'll be wrong frequently. Focus on making your winning investments much larger than your losing ones to achieve overall success.",
+                category: "Success Rate Reality"
+            },
+            {
+                quote: "The person that turns over the most rocks wins the game.",
+                lesson: "Investment success requires constant research and investigation. The more companies you analyze, the better your chances of finding great opportunities.",
+                category: "Research Diligence"
+            },
+            {
+                quote: "You get recessions, you have stock market declines. If you don't understand that's going to happen, then you're not ready, you won't do well in the markets.",
+                lesson: "Market volatility is inevitable. Prepare mentally and financially for downturns, and view them as opportunities rather than disasters.",
+                category: "Market Cycles"
+            },
+            {
+                quote: "The key to making money in stocks is not to get scared out of them.",
+                lesson: "Emotional discipline is crucial. Don't let short-term market movements force you to sell good companies at bad prices.",
+                category: "Emotional Discipline"
+            },
+            {
+                quote: "Everyone has the brainpower to follow the stock market. If you made it through fifth-grade math, you can do it.",
+                lesson: "Successful investing doesn't require advanced degrees or complex formulas. Common sense and basic arithmetic are often more valuable than sophisticated analysis.",
+                category: "Investing Simplicity"
+            },
+            {
+                quote: "Absent a lot of surprises, stocks are relatively predictable over twenty years. As to whether they're going to be higher or lower in two to three years, you might as well flip a coin to decide.",
+                lesson: "Focus on long-term investing rather than trying to time the market. Short-term predictions are unreliable, but long-term trends favor quality companies.",
+                category: "Long-term Perspective"
+            },
+            {
+                quote: "The real key to making money in stocks is not to get scared out of them.",
+                lesson: "Volatility tests your conviction. If you've done your research and believe in the company, temporary price drops shouldn't change your investment thesis.",
+                category: "Conviction Investing"
+            },
+            {
+                quote: "Behind every stock is a company. Find out what it's doing.",
+                lesson: "Never lose sight that stocks represent real businesses. Focus on understanding the underlying business rather than just watching price movements.",
+                category: "Business Focus"
+            },
+            {
+                quote: "I've found that when the market's going down and you buy funds wisely, at some point in the future you will be happy. You won't get there by reading 'Now is the time to buy.'",
+                lesson: "Contrarian investing requires courage. The best buying opportunities often come when pessimism is highest and everyone else is selling.",
+                category: "Contrarian Approach"
+            },
+            {
+                quote: "Gentlemen who prefer bonds don't know what they're missing.",
+                lesson: "While bonds provide safety, stocks historically offer superior long-term returns. Don't let fear of volatility prevent you from participating in business growth.",
+                category: "Stocks vs Bonds"
+            },
+            {
+                quote: "The biggest winners are surprises to me, and takeovers are even more surprising. It takes years, not months, to produce big results.",
+                lesson: "The best investments often perform better than expected over longer periods. Patience is essential for capturing the full potential of great companies.",
+                category: "Surprise Winners"
+            },
+            {
+                quote: "If you're prepared to invest in a company, then you ought to be able to explain why in simple language that a fifth-grader could understand.",
+                lesson: "Complex investment theses are often flawed. If you can't explain your investment simply, you probably don't understand it well enough to invest.",
+                category: "Simplicity Test"
+            },
+            {
+                quote: "Never invest in any idea you can't illustrate with a crayon.",
+                lesson: "The best investment opportunities have clear, understandable business models. Avoid overly complex companies or industries you can't easily grasp.",
+                category: "Crayon Test"
+            },
+            {
+                quote: "In the short run, the market is a voting machine, but in the long run, it is a weighing machine.",
+                lesson: "Short-term price movements reflect emotions and sentiment, but long-term prices reflect actual business performance and value creation.",
+                category: "Market Efficiency"
+            },
+            {
+                quote: "What makes stocks valuable in the long run isn't the market. It's the profitability of the shares in the companies you own.",
+                lesson: "Focus on companies that generate strong profits and cash flows. Market sentiment matters less than actual business performance over time.",
+                category: "Fundamental Value"
+            },
+            {
+                quote: "The amateur investor's edge comes from using what they already know.",
+                lesson: "Your profession, hobbies, and daily experiences provide valuable investment insights. This 'amateur advantage' can beat professional analysis.",
+                category: "Amateur Advantage"
+            },
+            {
+                quote: "Bargains can remain bargains for a surprisingly long time.",
+                lesson: "Don't expect immediate recognition of value. Great companies trading at low prices may stay undervalued longer than you expect, requiring patience.",
+                category: "Value Patience"
+            },
+            {
+                quote: "The typical big winner in the Lynch portfolio generally takes three to ten years or more to play out.",
+                lesson: "Multi-bagger returns require time to compound. Don't expect quick results from your best investments; let them grow over multiple years.",
+                category: "Ten-Bagger Timeline"
+            },
+            {
+                quote: "Time is on your side when you own shares of superior companies.",
+                lesson: "Quality companies tend to compound wealth over time through reinvestment and growth. Holding great businesses for years multiplies your returns.",
+                category: "Time Advantage"
+            },
+            {
+                quote: "Your investor's edge is not something you get from Wall Street experts. It's something you already have.",
+                lesson: "Don't seek complex strategies from professionals. Your natural observations and common sense often provide better investment ideas than expert advice.",
+                category: "Natural Edge"
+            },
+            {
+                quote: "Everyone is a long-term investor until the market goes down.",
+                lesson: "It's easy to claim long-term thinking during bull markets. True long-term investors maintain their strategy and conviction during market downturns.",
+                category: "True Long-term Thinking"
+            },
+            {
+                quote: "Selling your winners and holding your losers is like cutting the flowers and watering the weeds.",
+                lesson: "Let your successful investments compound by holding them longer, while cutting losses on poor performers. Don't do the opposite out of emotion."
+                ,
+                category: "Winners vs Losers"
+            }
+        ];
+
+        let currentQuote = 0;
+        let learnedCount = 0;
+
+        function updateDisplay() {
+            const quote = lynchQuotes[currentQuote];
+            document.getElementById('quoteNumber').textContent = currentQuote + 1;
+            document.getElementById('quoteText').textContent = quote.quote;
+            document.getElementById('lessonText').textContent = quote.lesson;
+            document.getElementById('categoryBadge').textContent = quote.category;
+            document.getElementById('progressText').textContent = `Quote ${currentQuote + 1} of 24`;
+            
+            const progress = ((currentQuote + 1) / 24) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function markAsLearned() {
+            learnedCount++;
+            const button = event.target;
+            button.style.background = 'linear-gradient(45deg, #4fc3f7, #29b6f6)';
+            button.innerHTML = '⭐ Strategy Mastered!';
+            button.style.transform = 'scale(1.15)';
+            
+            // Create star effect
+            for(let i = 0; i < 6; i++) {
+                setTimeout(() => {
+                    const star = document.createElement('div');
+                    star.innerHTML = '⭐';
+                    star.style.position = 'absolute';
+                    star.style.left = Math.random() * 100 + '%';
+                    star.style.top = Math.random() * 100 + '%';
+                    star.style.pointerEvents = 'none';
+                    star.style.fontSize = '1.5em';
+                    star.style.animation = 'starBurst 1.5s ease-out forwards';
+                    document.querySelector('.quiz-card').appendChild(star);
+                    
+                    setTimeout(() => star.remove(), 1500);
+                }, i * 150);
+            }
+            
+            setTimeout(() => {
+                button.style.transform = 'scale(1)';
+            }, 400);
+        }
+
+        function nextQuote() {
+            if (currentQuote < 23) {
+                currentQuote++;
+                
+                // Animation effect
+                const card = document.getElementById('quizCard');
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(-30px) rotateX(10deg)';
+                
+                setTimeout(() => {
+                    updateDisplay();
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0) rotateX(0deg)';
+                }, 500);
+                
+                // Reset the strategy button
+                setTimeout(() => {
+                    const buttons = document.querySelectorAll('button');
+                    buttons[0].style.background = 'linear-gradient(45deg, #4CAF50, #45a049)';
+                    buttons[0].innerHTML = '🎯 Strategy Learned!';
+                }, 500);
+            } else {
+                // Quiz completed
+                document.getElementById('quizCard').classList.add('hidden');
+                document.getElementById('completionMessage').classList.remove('hidden');
+            }
+        }
+
+        function restartQuiz() {
+            currentQuote = 0;
+            learnedCount = 0;
+            document.getElementById('quizCard').classList.remove('hidden');
+            document.getElementById('completionMessage').classList.add('hidden');
+            updateDisplay();
+        }
+
+        // Add star burst animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes starBurst {
+                0% { transform: scale(0) rotate(0deg); opacity: 1; }
+                50% { transform: scale(1.5) rotate(180deg); opacity: 0.8; }
+                100% { transform: scale(0) rotate(360deg); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize the quiz
+        updateDisplay();
+    </script>
+</body>
+</html>
